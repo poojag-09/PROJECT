@@ -1,0 +1,199 @@
+/* Ajio-inspired UI styles with structure unchanged */
+
+/* ========= Root Variables (colors) ========= */
+:root{
+  /* AJIO standard palette */
+  --brand-dark: #0F2B36;
+  --brand-deep: #122E3A;
+  --brand-soft: #2B4D59;
+  --brand-on: #FFFFFF;  /* text on brand background */
+
+    
+
+  --bg: #F7FAFB;
+  --card: #FFFFFF;
+  --text: #0F1724;
+  --muted: #8DA0A8;
+}
+
+/* ========= Reset & Basics ========= */
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,h5{margin:0}
+.small{font-size:13px;color:var(--muted)}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* ========= Header ========= */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  background: var(--brand-dark);
+  color: var(--brand-on);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top:0;
+  z-index:20;
+}
+.header .left{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;cursor:default}
+.brand .logo{
+  width:42px;height:42px;border-radius:8px;
+  background: var(--brand-deep);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--brand-on);font-weight:700;font-size:18px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+.brand .title{font-weight:700;font-size:18px;color:var(--brand-on)}
+.header .actions{display:flex;gap:10px;align-items:center}
+
+/* ========= Layout ========= */
+.container{max-width:1120px;margin:20px auto;padding:0 18px}
+.card{
+  background:var(--card);
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(15,23,36,0.06);
+  padding:16px;
+  border:1px solid rgba(15,23,36,0.06);
+}
+.row{display:flex;gap:18px}
+.col{flex:1}
+
+/* ========= Forms ========= */
+.input{
+  width:100%;padding:10px 12px;border-radius:8px;
+  border:1px solid rgba(15,23,36,0.1);margin-top:6px;
+  background:transparent;color:var(--text);font-size:14px;
+}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:900px){.form-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.row{flex-direction:column}}
+
+/* ========= Buttons ========= */
+.button {
+  background: var(--brand-dark); /* #0F2B36 */
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.button:hover {
+  background: var(--brand-deep); /* slightly darker */
+  transform: translateY(-1px);
+}
+.button.secondary:hover {
+  background: var(--brand-soft);
+  color: #fff;
+}
+
+/* ========= Stats ========= */
+.stats{display:flex;gap:12px;margin-top:12px}
+.stat{background:var(--muted-bg);padding:8px;border-radius:8px;font-size:14px;color:var(--muted)}
+
+/* ========= Product Grid ========= */
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+@media(max-width:1000px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.product-grid{grid-template-columns:1fr}}
+
+.product-card{border-radius:10px;overflow:hidden;padding:0;transition:transform .12s ease,box-shadow .12s ease;display:flex;flex-direction:column}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px rgba(12,18,25,0.08)}
+.product-card img{width:100%;height:170px;object-fit:cover;display:block}
+.product-card .body{padding:12px}
+.product-card .title{font-weight:700;margin-bottom:6px}
+.product-card .meta{color:var(--muted);font-size:13px}
+.product-card .price{font-weight:700;margin-top:8px;color:var(--brand-deep)}
+
+/* ========= Badges ========= */
+.badge{display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.badge.pending{background:#FFF8F6;color:#9A4B2A;border:1px solid #FFEDE6}
+.badge.accepted{background:#F3FFF6;color:#0B6A3A;border:1px solid #DFF6E6}
+.badge.rejected{background:#FFF2F2;color:#9B1F2D;border:1px solid #FDDCDC}
+
+/* ========= Notifications ========= */
+.notifications{margin-top:12px}
+.notification{display:flex;justify-content:space-between;align-items:flex-start;padding:10px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);background:#fff}
+.notification .left{max-width:76%}
+.notification .time{font-size:12px;color:var(--muted)}
+
+/* ========= Footer ========= */
+.footer-note{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
+
+
+
+/* Fix admin request product layout and inputs */
+.req-product {
+  display: flex;
+  flex-wrap: wrap;            /* allow inputs to wrap on narrow viewports */
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid rgba(15,23,36,0.06);
+}
+
+/* left column (title / meta) */
+.req-product .req-left {
+  flex: 1 1 220px;           /* grow, shrink, min 220px */
+  min-width: 160px;
+}
+
+/* actions column holding inputs + buttons */
+.req-product .req-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 360px;           /* fixed-ish width that can shrink on small screens */
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* make inputs respect box model and not overflow */
+.req-product .req-actions .input {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,36,0.12);
+  font-size: 14px;
+}
+
+/* size tweaks for the two inline fields */
+.req-product .req-actions .input.price-input { width: 110px; min-width: 90px; }
+.req-product .req-actions .input.brand-input { width: 140px; min-width: 110px; }
+
+/* ensure badge and selling price sit in their own column when accepted/rejected */
+.req-product .status-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+  margin-left: 6px;
+}
+
+/* small screens: stack actions under left column */
+@media (max-width: 720px) {
+  .req-product {
+    gap: 10px;
+  }
+  .req-product .req-actions {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+  .req-product .req-actions .input.price-input,
+  .req-product .req-actions .input.brand-input {
+    width: 48%;
+  }
+  .req-product .status-wrap {
+    min-width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

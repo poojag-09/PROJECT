@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "p_mfo8q98y_31m",
+    "title": "Wide Leg Palazzo Pants",
+    "brand": "ONLY",
+    "category": "Women",
+    "price": 1099,
+    "quantity": 20,
+    "imageUrl": "https://via.placeholder.com/600x400?text=Palazzo",
+    "createdAt": "2025-09-17T17:13:15.346Z"
+  },
+  {
+    "_id": "p_mfo8q98z_2vf",
+    "title": "Casual Sneakers",
+    "brand": "Campus",
+    "category": "Men",
+    "price": 1999,
+    "quantity": 10,
+    "imageUrl": "https://via.placeholder.com/600x400?text=Sneakers",
+    "createdAt": "2025-09-17T17:13:15.347Z"
+  },
+  {
+    "_id": "p_mfo8q98z_10x",
+    "title": "Floral Summer Dress",
+    "brand": "Zara",
+    "category": "Women",
+    "price": 1499,
+    "quantity": 15,
+    "imageUrl": "https://via.placeholder.com/600x400?text=Dress",
+    "createdAt": "2025-09-17T17:13:15.347Z"
+  }
+]
